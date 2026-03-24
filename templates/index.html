@@ -4,8 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Магазин</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
     <h1>Онлайн магазин</h1>
+    <h2>Каталог товаров</h2>
+    <div class="products">
+        {% for product in products %}
+            <div class="product">
+                <h3>{{ product[1] }}</h3>
+                <p>{{ product[3] }}</p>
+                <p>Цена: {{ product[2] }} руб.</p>
+                {% if product[4] %}
+                    <img src="{{ product[4] }}" width="200">
+                {% endif %}
+            </div>
+        {% endfor %}
+     </div>
 </body>
 </html>
